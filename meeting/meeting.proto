@@ -1,0 +1,61 @@
+syntax = "proto3";
+
+package meeting;
+
+import "google/protobuf/timestamp.proto";
+
+service MeetingService {
+  rpc BookMeeting(BookMeetingRequest) returns (BookMeetingResponse);
+  rpc QueryById(QueryByIdRequest) returns (QueryByIdResponse);
+  rpc QueryByOrganizer(QueryByOrganizerRequest) returns (QueryByOrganizerResponse);
+  rpc CancelMeeting(CancelMeetingRequest) returns (CancelMeetingResponse);
+}
+
+message TimeRange {
+  google.protobuf.Timestamp start = 1;
+  google.protobuf.Timestamp end = 2;
+}
+
+message BookMeetingRequest {
+  string title = 1;
+  string organizer = 2;
+  TimeRange time = 3;
+  repeated string attendees = 4;
+}
+
+message BookMeetingResponse {
+  bool success = 1;
+  string meeting_id = 2;
+  string message = 3;
+}
+
+message QueryByIdRequest {
+  string meeting_id = 1;
+}
+
+message QueryByIdResponse {
+  string meeting_id = 1;
+  string title = 2;
+  string organizer = 3;
+  TimeRange time = 4;
+  repeated string attendees = 5;
+  bool is_cancelled = 6;
+}
+
+message QueryByOrganizerRequest {
+  string organizer = 1;
+}
+
+message QueryByOrganizerResponse {
+  repeated QueryByIdResponse meetings = 1;
+}
+
+message CancelMeetingRequest {
+  string meeting_id = 1;
+  string reason = 2;
+}
+
+message CancelMeetingResponse {
+  bool success = 1;
+  string message = 2;
+}
