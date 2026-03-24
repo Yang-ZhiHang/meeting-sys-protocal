@@ -4,7 +4,7 @@ package meeting;
 
 import "google/protobuf/timestamp.proto";
 
-service MeetingService {
+service Meeting {
   rpc BookMeeting(BookMeetingRequest) returns (BookMeetingResponse);
   rpc QueryById(QueryByIdRequest) returns (QueryByIdResponse);
   rpc QueryByOrganizer(QueryByOrganizerRequest) returns (QueryByOrganizerResponse);
